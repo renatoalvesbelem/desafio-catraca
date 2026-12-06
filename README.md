@@ -50,6 +50,7 @@ curl -s -H "X-Api-Key: catraca-parceiro-local" http://localhost:3000/api/partner
 | PRD (features, provê/consome, grafo, waves, critérios, fora de escopo) | [`docs/prd.md`](docs/prd.md) |
 | Porta de entrada dos agentes | [`AGENTS.md`](AGENTS.md) ([`CLAUDE.md`](CLAUDE.md) aponta para ele) |
 | Estado do projeto | [`estado.json`](estado.json) |
+| Fluxo do avaliador rodado na `main` (clone limpo, passos 1–18) | [`docs/fluxo-avaliador/`](docs/fluxo-avaliador/) |
 | F01 Plataforma | [`docs/features/F01-plataforma/`](docs/features/F01-plataforma/) |
 | F02 Eventos e vitrine | [`docs/features/F02-eventos/`](docs/features/F02-eventos/) |
 | F03 Compra e ingressos | [`docs/features/F03-compra/`](docs/features/F03-compra/) |
