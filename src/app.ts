@@ -1,6 +1,7 @@
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import { authRoutes } from './features/auth/routes.js';
 import { eventRoutes } from './features/events/routes.js';
+import { partnerRoutes } from './features/partner/routes.js';
 import { purchaseRoutes } from './features/purchase/routes.js';
 import { html } from './http/html.js';
 import { page, sendPage } from './http/layout.js';
@@ -22,6 +23,7 @@ export type RouteRegistrar = (app: Express) => void;
 export const featureRoutes: RouteRegistrar[] = [
   eventRoutes, // F02
   purchaseRoutes, // F03
+  partnerRoutes, // F04
   // F04..F07: acrescente a sua linha aqui.
 ];
 
@@ -30,7 +32,7 @@ export function createApp(): Express {
   app.disable('x-powered-by');
 
   app.use(express.urlencoded({ extended: false }));
-  app.use('/api', express.json());
+  // `/api/partner` (F04) faz o próprio parse de JSON: 401 vem antes e JSON inválido vira 422.
   app.use(loadUser);
 
   app.get('/health', (_req, res) => {

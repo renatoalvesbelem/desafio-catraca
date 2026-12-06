@@ -9,6 +9,8 @@ Wave 4 (paralela). Consome F01 (`config.partnerApiKey`), F02 (`listOnSaleEvents`
 1. `requireApiKey`: compara `X-Api-Key` com `config.partnerApiKey` (`crypto.timingSafeEqual` sobre buffers de mesmo tamanho). Ausente ou diferente → `401 {"error":"unauthorized"}`. Vale para qualquer rota sob `/api/partner`, antes de qualquer outra verificação.
 2. `express.json({ limit: '10kb' })` com tratamento de erro próprio: JSON inválido → `422 {"error":"invalid_request"}`.
 
+O `express.json` global de `/api` em `app.ts` foi removido (nenhuma outra rota usa `/api`): o router de parceiros é o único dono do parse, senão JSON inválido cairia no handler 500 antes do 401/422. Corpo acima de 10kb ou sem corpo também resulta em `422 invalid_request`. Erro inesperado no router responde `500 {"error":"internal_error"}` em JSON.
+
 Respostas sempre `Content-Type: application/json`.
 
 ## Rotas
