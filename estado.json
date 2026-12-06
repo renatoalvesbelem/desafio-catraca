@@ -2,7 +2,7 @@
   "projeto": "catraca",
   "atualizado_em": "2026-12-06",
   "features": {
-    "F01": { "nome": "Plataforma", "wave": 1, "status": "implementada", "branch": "feat/F01-plataforma", "ultimo_relatorio": null },
+    "F01": { "nome": "Plataforma", "wave": 1, "status": "concluida", "branch": "feat/F01-plataforma", "ultimo_relatorio": "docs/features/F01-plataforma/avaliacoes/2026-12-06-01.md" },
     "F02": { "nome": "Eventos e vitrine", "wave": 2, "status": "especificada", "branch": null, "ultimo_relatorio": null },
     "F03": { "nome": "Compra e ingressos", "wave": 3, "status": "especificada", "branch": null, "ultimo_relatorio": null },
     "F04": { "nome": "API de parceiros", "wave": 4, "status": "especificada", "branch": null, "ultimo_relatorio": null },
