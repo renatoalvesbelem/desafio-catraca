@@ -2,14 +2,17 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-docker compose up -d --build --wait
+PROJECT="${CATRACA_PROJECT:-catraca}"
+export CATRACA_PORT="${CATRACA_PORT:-3000}"
 
-cat <<'MSG'
+docker compose -p "$PROJECT" up -d --build --wait
+
+cat <<MSG
 
 Catraca no ar.
 
-  Produto:  http://localhost:3000
-  Saúde:    http://localhost:3000/health
+  Produto:  http://localhost:${CATRACA_PORT}
+  Saúde:    http://localhost:${CATRACA_PORT}/health
 
 Contas da seed:
   Organizador A  organizador.a@catraca.dev  senha catraca-a

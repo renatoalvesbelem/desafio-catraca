@@ -2,4 +2,4 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-docker compose down --remove-orphans
+docker compose -p "${CATRACA_PROJECT:-catraca}" down --remove-orphans

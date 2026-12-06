@@ -13,6 +13,8 @@ Porta de entrada para qualquer agente (implementador, avaliador ou corretor) que
 
 Também existem os atalhos `npm run up`, `npm run down` e `npm run gates`, que chamam os mesmos scripts.
 
+**Trabalhando em worktree em paralelo com outros agentes?** Os três scripts aceitam `CATRACA_PROJECT` (nome do projeto compose, padrão `catraca`) e `up.sh` aceita `CATRACA_PORT` (padrão `3000`). Use valores próprios por worktree, por exemplo `CATRACA_PROJECT=f05 CATRACA_PORT=3105 ./scripts/up.sh`, `CATRACA_PROJECT=f05 ./scripts/gates.sh` e `CATRACA_PROJECT=f05 ./scripts/down.sh`. O volume do banco fica `<projeto>_catraca-db`. Sem as variáveis, tudo funciona como descrito acima (é o modo do avaliador).
+
 Desenvolvimento local fora do Docker não é necessário. Se quiser rodar os testes direto na máquina, suba um Postgres e use `DATABASE_URL=... npm test`.
 
 ## Contas da seed e chave de parceiro

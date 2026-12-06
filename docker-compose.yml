@@ -22,7 +22,7 @@ services:
     environment:
       DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
     ports:
-      - "3000:3000"
+      - "${CATRACA_PORT:-3000}:3000"
     depends_on:
       db:
         condition: service_healthy
