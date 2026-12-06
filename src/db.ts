@@ -3,7 +3,7 @@ import { config } from './config.js';
 
 export type Queryable = pg.Pool | pg.PoolClient;
 
-export const pool = new pg.Pool({ connectionString: config.databaseUrl });
+export const pool = new pg.Pool({ connectionString: config.databaseUrl, max: config.dbPoolMax });
 
 export async function withTransaction<T>(fn: (client: pg.PoolClient) => Promise<T>): Promise<T> {
   const client = await pool.connect();

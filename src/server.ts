@@ -1,6 +1,7 @@
 import { createApp } from './app.js';
 import { config } from './config.js';
 import { pool } from './db.js';
+import { startGatewayWorker, stopGatewayWorker } from './features/purchase/gateway.js';
 import { migrate } from './migrate.js';
 import { seed } from './seed.js';
 
@@ -21,7 +22,7 @@ const applied = await migrate();
 if (applied.length) console.log(`migrações aplicadas: ${applied.join(', ')}`);
 await seed();
 
-// F03: iniciar aqui o worker do gateway simulado (startGatewayWorker()).
+startGatewayWorker();
 
 const server = createApp().listen(config.port, () => {
   console.log(`Catraca ouvindo na porta ${config.port}`);
@@ -29,7 +30,8 @@ const server = createApp().listen(config.port, () => {
 
 function shutdown(): void {
   server.close(() => {
-    pool.end().finally(() => process.exit(0));
+    stopGatewayWorker()
+      .then(() => pool.end()).finally(() => process.exit(0));
   });
   setTimeout(() => process.exit(0), 3000).unref();
 }
