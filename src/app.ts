@@ -1,5 +1,6 @@
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import { authRoutes } from './features/auth/routes.js';
+import { checkinRoutes } from './features/checkin/routes.js';
 import { eventRoutes } from './features/events/routes.js';
 import { partnerRoutes } from './features/partner/routes.js';
 import { purchaseRoutes } from './features/purchase/routes.js';
@@ -24,7 +25,8 @@ export const featureRoutes: RouteRegistrar[] = [
   eventRoutes, // F02
   purchaseRoutes, // F03
   partnerRoutes, // F04
-  // F04..F07: acrescente a sua linha aqui.
+  checkinRoutes, // F05
+  // F06, F07: acrescente a sua linha aqui.
 ];
 
 export function createApp(): Express {
