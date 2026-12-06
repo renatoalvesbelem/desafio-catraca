@@ -45,8 +45,10 @@ export type ManagementSection = {
   render(ctx: { event: EventRow; user: User; req: Request; flash?: { section: string; message: string; kind: 'ok'|'error' } }): Promise<string>;
 };
 export function registerManagementSection(s: ManagementSection): void;
-export async function renderManagementPage(req, res, opts?: { status?: number; flash?; formError?: string }): Promise<void>;
+export async function renderManagementPage(req, res, opts?: { status?: number; flash?; formError?: string | string[] }): Promise<void>;
 ```
+
+`formError` pode ser uma mensagem ou a lista de erros de validação (reexibe o formulário com o que foi enviado). Seções registradas também podem ser removidas em testes com `unregisterManagementSection(id)`.
 
 A página mostra: nome, status, data, local, lotação, preço e URL da página; a seção **Dados do evento** (formulário de edição preenchido, só quando o status não é `cancelled`; se cancelado, o texto `Evento cancelado — edição bloqueada`); botão **Publicar** se `draft`; e depois as seções registradas, ordenadas por `order`. F05–F07 registram as suas em arquivos próprios e usam `renderManagementPage(req, res, { flash })` para responder seus POSTs na mesma página.
 
