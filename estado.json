@@ -1,0 +1,14 @@
+{
+  "projeto": "catraca",
+  "atualizado_em": "2026-12-06",
+  "features": {
+    "F01": { "nome": "Plataforma", "wave": 1, "status": "especificada", "branch": null, "ultimo_relatorio": null },
+    "F02": { "nome": "Eventos e vitrine", "wave": 2, "status": "especificada", "branch": null, "ultimo_relatorio": null },
+    "F03": { "nome": "Compra e ingressos", "wave": 3, "status": "especificada", "branch": null, "ultimo_relatorio": null },
+    "F04": { "nome": "API de parceiros", "wave": 4, "status": "especificada", "branch": null, "ultimo_relatorio": null },
+    "F05": { "nome": "Check-in", "wave": 4, "status": "especificada", "branch": null, "ultimo_relatorio": null },
+    "F06": { "nome": "Cancelamento", "wave": 4, "status": "especificada", "branch": null, "ultimo_relatorio": null },
+    "F07": { "nome": "Painel", "wave": 4, "status": "especificada", "branch": null, "ultimo_relatorio": null }
+  },
+  "status_possiveis": ["especificada", "em_implementacao", "implementada", "em_correcao", "concluida"]
+}
