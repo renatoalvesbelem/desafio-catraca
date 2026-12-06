@@ -10,7 +10,7 @@ export interface EventInput {
 }
 
 export type EventValidation =
-  | { ok: true; value: EventInput; errors: [] }
+  | { ok: true; value: EventInput; errors: string[] }
   | { ok: false; value: null; errors: string[] };
 
 function str(v: unknown): string {
