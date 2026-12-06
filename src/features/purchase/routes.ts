@@ -80,7 +80,7 @@ export function purchaseRoutes(app: Express): void {
       if (result.ok) return res.redirect(302, '/meus-ingressos');
       if (result.error === 'event_not_available') return unavailablePage(req, res);
       const event = await findEventById(pool, eventId);
-      if (!event) return unavailablePage(req, res);
+      if (!event || event.status !== 'published') return unavailablePage(req, res);
       if (result.error === 'sold_out') return renderEventPage(req, res, event, { status: 409 });
       return renderEventPage(req, res, event, { status: 422, error: 'Número do cartão deve ter 16 dígitos' });
     }),

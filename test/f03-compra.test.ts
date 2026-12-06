@@ -244,6 +244,9 @@ describe('F03 interface', () => {
       assert.equal(res.status, 404);
       assert.ok(res.body.includes('Evento indisponível'));
     }
+    const leak = await client.post(`/eventos/${draft.id}/comprar`, { cardNumber: '123' });
+    assert.equal(leak.status, 404);
+    assert.ok(!leak.body.includes('Evento de teste'));
     assert.equal((await app.client().get('/eventos/evt_naoexiste')).status, 404);
   });
 
