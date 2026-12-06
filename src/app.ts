@@ -1,5 +1,6 @@
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import { authRoutes } from './features/auth/routes.js';
+import './features/dashboard/section.js'; // F07
 import { eventRoutes } from './features/events/routes.js';
 import { purchaseRoutes } from './features/purchase/routes.js';
 import { html } from './http/html.js';
