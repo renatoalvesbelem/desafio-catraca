@@ -11,5 +11,6 @@ export const config = {
   partnerApiKey: process.env.PARTNER_API_KEY || 'catraca-parceiro-local',
   gatewayDelayScale: num('GATEWAY_DELAY_SCALE', 1),
   gatewayPollMs: num('GATEWAY_POLL_MS', 200),
+  dbPoolMax: num('DB_POOL_MAX', 20),
   sessionTtlHours: num('SESSION_TTL_HOURS', 72),
 };
