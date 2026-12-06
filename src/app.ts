@@ -1,5 +1,6 @@
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import { authRoutes } from './features/auth/routes.js';
+import { cancellationRoutes } from './features/cancellation/routes.js';
 import { checkinRoutes } from './features/checkin/routes.js';
 import { eventRoutes } from './features/events/routes.js';
 import { partnerRoutes } from './features/partner/routes.js';
@@ -26,7 +27,8 @@ export const featureRoutes: RouteRegistrar[] = [
   purchaseRoutes, // F03
   partnerRoutes, // F04
   checkinRoutes, // F05
-  // F06, F07: acrescente a sua linha aqui.
+  cancellationRoutes, // F06
+  // F07: a seção do painel é registrada por import (sem rotas).
 ];
 
 export function createApp(): Express {
