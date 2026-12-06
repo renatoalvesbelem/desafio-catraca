@@ -1,6 +1,6 @@
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import { authRoutes } from './features/auth/routes.js';
-import { provisionalRoutes } from './features/provisional.js';
+import { eventRoutes } from './features/events/routes.js';
 import { html } from './http/html.js';
 import { page, sendPage } from './http/layout.js';
 import { loadUser } from './http/session.js';
@@ -17,11 +17,10 @@ export type RouteRegistrar = (app: Express) => void;
  *   F05: checkinRoutes       (seção de check-in na gestão)
  *   F06: cancellationRoutes  (cancelamento na gestão)
  *   F07: dashboardRoutes     (painel na gestão)
- *
- * `provisionalRoutes` (F01) fica depois deste array como fallback de `/` e `/organizador`.
  */
 export const featureRoutes: RouteRegistrar[] = [
-  // F02 ..F07: acrescente a sua linha aqui.
+  eventRoutes, // F02
+  // F03..F07: acrescente a sua linha aqui.
 ];
 
 export function createApp(): Express {
@@ -38,7 +37,6 @@ export function createApp(): Express {
 
   authRoutes(app);
   for (const register of featureRoutes) register(app);
-  provisionalRoutes(app);
 
   app.use((req: Request, res: Response) => {
     sendPage(
