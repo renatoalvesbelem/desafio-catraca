@@ -21,7 +21,7 @@ export type RouteRegistrar = (app: Express) => void;
  *   F04: partnerRoutes       (`/api/partner/...`)
  *   F05: checkinRoutes       (seção de check-in na gestão)
  *   F06: cancellationRoutes  (cancelamento na gestão)
- *   F07: dashboardRoutes     (painel na gestão)
+ *   F07: import de dashboard/section (painel na gestão, sem rotas)
  */
 export const featureRoutes: RouteRegistrar[] = [
   eventRoutes, // F02
