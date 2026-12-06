@@ -1,7 +1,9 @@
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import { authRoutes } from './features/auth/routes.js';
 import { cancellationRoutes } from './features/cancellation/routes.js';
+import { checkinRoutes } from './features/checkin/routes.js';
 import { eventRoutes } from './features/events/routes.js';
+import { partnerRoutes } from './features/partner/routes.js';
 import { purchaseRoutes } from './features/purchase/routes.js';
 import { html } from './http/html.js';
 import { page, sendPage } from './http/layout.js';
@@ -23,8 +25,10 @@ export type RouteRegistrar = (app: Express) => void;
 export const featureRoutes: RouteRegistrar[] = [
   eventRoutes, // F02
   purchaseRoutes, // F03
+  partnerRoutes, // F04
+  checkinRoutes, // F05
   cancellationRoutes, // F06
-  // F04, F05, F07: acrescente a sua linha aqui.
+  // F07: a seção do painel é registrada por import (sem rotas).
 ];
 
 export function createApp(): Express {
@@ -32,7 +36,7 @@ export function createApp(): Express {
   app.disable('x-powered-by');
 
   app.use(express.urlencoded({ extended: false }));
-  app.use('/api', express.json());
+  // `/api/partner` (F04) faz o próprio parse de JSON: 401 vem antes e JSON inválido vira 422.
   app.use(loadUser);
 
   app.get('/health', (_req, res) => {
