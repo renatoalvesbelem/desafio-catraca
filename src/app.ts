@@ -1,6 +1,7 @@
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import { authRoutes } from './features/auth/routes.js';
 import { eventRoutes } from './features/events/routes.js';
+import { purchaseRoutes } from './features/purchase/routes.js';
 import { html } from './http/html.js';
 import { page, sendPage } from './http/layout.js';
 import { loadUser } from './http/session.js';
@@ -20,7 +21,8 @@ export type RouteRegistrar = (app: Express) => void;
  */
 export const featureRoutes: RouteRegistrar[] = [
   eventRoutes, // F02
-  // F03..F07: acrescente a sua linha aqui.
+  purchaseRoutes, // F03
+  // F04..F07: acrescente a sua linha aqui.
 ];
 
 export function createApp(): Express {
