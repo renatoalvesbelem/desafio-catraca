@@ -63,14 +63,15 @@ index tickets(event_id, status); index payments(respond_at) where processed_at i
   - `availableSeats(event: {capacity, status}, occupied): number` — `status === 'cancelled' ? 0 : max(0, capacity - occupied)`.
   - `availableSeatsSql(alias)` — fragmento SQL para listagens (`CASE WHEN e.status='cancelled' THEN 0 ELSE GREATEST(0, e.capacity - (SELECT count(*) ...)) END`).
 - `src/domain/money.ts`: `formatBRL(cents)` → `R$ 350,00`; `parseBRL("150,00" | "150.00" | "150")` → cents ou `null`.
-- `src/domain/dates.ts`: o produto trabalha em −03:00. `parseLocalDateTime("2026-12-05T21:00")` → `Date`; `toIsoBrt(date)` → `2026-12-05T21:00:00-03:00`; `formatBrt(date)` → `05/12/2026 21:00`; `toInputValue(date)` → `2026-12-05T21:00`.
+- `src/domain/dates.ts`: o produto trabalha em −03:00. `parseLocalDateTime("2026-12-05T21:00")` → `Date` (ou `null` se o texto for inválido); `toIsoBrt(date)` → `2026-12-05T21:00:00-03:00`; `formatBrt(date)` → `05/12/2026 21:00`; `toInputValue(date)` → `2026-12-05T21:00`.
 - `src/db.ts`: `pool`, `withTransaction(fn)` (BEGIN/COMMIT/ROLLBACK com client dedicado).
 
 ## HTTP
 
 - `src/app.ts`: `createApp()` monta express com `express.urlencoded`, `express.json` (só em `/api`), `loadUser`, rota `GET /health` e as rotas das features, nesta ordem: `authRoutes` (F01) e um array `featureRoutes` onde cada feature acrescenta a sua linha. Handler de erro genérico 500.
 - `src/http/html.ts`: `h()` escapa HTML; `html` tagged template que escapa interpolações (com `raw()` para HTML confiável).
-- `src/http/layout.ts`: `page({title, user, body, status?})` — HTML com `<nav>`: Vitrine (`/`); se participante, Meus ingressos (`/meus-ingressos`); se organizador, Área do organizador (`/organizador`); se logado, nome + botão Sair (POST `/sair`); senão Entrar e Criar conta.
+- `src/http/async.ts`: `asyncHandler(fn)` repassa rejeições de handlers async ao `next` (Express 4 não faz isso sozinho).
+- `src/http/layout.ts`: `page({title, user, body, status?})` devolve `{status, html}` e `sendPage(res, page(...))` envia — HTML com `<nav>`: Vitrine (`/`); se participante, Meus ingressos (`/meus-ingressos`); se organizador, Área do organizador (`/organizador`); se logado, nome + botão Sair (POST `/sair`); senão Entrar e Criar conta.
 - `src/http/session.ts`: cookie `catraca_sid` (httpOnly, SameSite=Lax). `loadUser` coloca `req.user` (`{id, name, email, role}`) ou `null`. `requireLogin`, `requireParticipant`, `requireOrganizer`: visitante → 302 para `/entrar?next=...`; papel errado → 403 com página "Acesso restrito" sem dados.
 
 ## Autenticação (`src/features/auth`)
@@ -85,7 +86,7 @@ Roda a cada subida, depois das migrações. `INSERT ... ON CONFLICT (email) DO U
 
 ## Rotas provisórias
 
-F01 entrega `GET /` com o título "Vitrine" e lista vazia; F02 substitui. `GET /organizador` responde uma página simples protegida por `requireOrganizer`; F02 substitui.
+As rotas ficam em `src/features/provisional.ts`, registradas depois de `featureRoutes`: a F02 as substitui registrando `/` e `/organizador` em `featureRoutes` e apagando o arquivo. F01 entrega `GET /` com o título "Vitrine" e lista vazia; F02 substitui. `GET /organizador` responde uma página simples protegida por `requireOrganizer`; F02 substitui.
 
 ## Testes (`test/f01-plataforma.test.ts`)
 
